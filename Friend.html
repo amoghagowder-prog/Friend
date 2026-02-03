@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Prends 💖</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #f7b2c4, #f8a1b8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+  }
+
+  .card {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  }
+
+  h2 {
+    color: #e91e63;
+    margin-bottom: 25px;
+  }
+
+  .buttons {
+    position: relative;
+    height: 60px;
+  }
+
+  button {
+    padding: 10px 22px;
+    border-radius: 25px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  #yes {
+    background: #e91e63;
+    color: white;
+  }
+
+  #no {
+    background: #ddd;
+    position: absolute;
+    left: 0;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>💘 Teju, will you be my Best Prend? 💘</h2>
+
+  <div class="buttons">
+    <button id="no">No 😢</button>
+    <button id="yes" onclick="alert('Yayyy Congratulations💖😍')">Yes ❤️</button>
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+
+  function moveButton() {
+    const card = document.querySelector(".card");
+    const cardWidth = card.offsetWidth - noBtn.offsetWidth;
+    const cardHeight = 60;
+
+    const x = Math.random() * cardWidth;
+    const y = Math.random() * cardHeight;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  // For laptop / mouse
+  noBtn.addEventListener("mouseover", moveButton);
+
+  // For mobile / touch
+  noBtn.addEventListener("touchstart", (e) => {
+    e.preventDefault();   // stops click
+    moveButton();
+  });
+</script>
+
+</body>
+</html>
